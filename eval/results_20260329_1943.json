@@ -1,0 +1,164 @@
+{
+  "study1": {
+    "study": "Baseline vs Improved",
+    "results": [
+      {
+        "topic": "AI will replace humans",
+        "baseline_chunks": 1,
+        "improved_chunks_kept": 0,
+        "baseline_hallucinations": 0,
+        "improved_hallucinations": 0,
+        "hallucination_reduction": "0.0%",
+        "baseline_credibility": 100.0,
+        "improved_credibility": 100.0,
+        "credibility_gain": "+0.0%",
+        "time": 17.59
+      },
+      {
+        "topic": "Social media is harmful",
+        "baseline_chunks": 8,
+        "improved_chunks_kept": 3,
+        "baseline_hallucinations": 0,
+        "improved_hallucinations": 2,
+        "hallucination_reduction": "-200.0%",
+        "baseline_credibility": 100.0,
+        "improved_credibility": 77.8,
+        "credibility_gain": "+-22.2%",
+        "time": 36.19
+      },
+      {
+        "topic": "Remote work is better",
+        "baseline_chunks": 8,
+        "improved_chunks_kept": 3,
+        "baseline_hallucinations": 0,
+        "improved_hallucinations": 4,
+        "hallucination_reduction": "-400.0%",
+        "baseline_credibility": 100.0,
+        "improved_credibility": 55.6,
+        "credibility_gain": "+-44.4%",
+        "time": 59.31
+      },
+      {
+        "topic": "Cryptocurrency is the future",
+        "baseline_chunks": 8,
+        "improved_chunks_kept": 3,
+        "baseline_hallucinations": 0,
+        "improved_hallucinations": 0,
+        "hallucination_reduction": "0.0%",
+        "baseline_credibility": 100.0,
+        "improved_credibility": 100.0,
+        "credibility_gain": "+0.0%",
+        "time": 63.7
+      },
+      {
+        "topic": "Climate change is exaggerated",
+        "baseline_chunks": 8,
+        "improved_chunks_kept": 3,
+        "baseline_hallucinations": 0,
+        "improved_hallucinations": 0,
+        "hallucination_reduction": "0.0%",
+        "baseline_credibility": 100.0,
+        "improved_credibility": 100.0,
+        "credibility_gain": "+0.0%",
+        "time": 60.24
+      }
+    ],
+    "summary": {
+      "avg_credibility_gain": "+-13.3%",
+      "avg_hallucination_reduction": "-120.0%"
+    }
+  },
+  "study2": {
+    "study": "Ablation",
+    "topic": "Social media is harmful",
+    "results": {
+      "no_auditor": {
+        "chunks_used": 8,
+        "hallucinations": 0,
+        "credibility": 1.0
+      },
+      "auditor_only": {
+        "chunks_used": 3,
+        "hallucinations": 0,
+        "credibility": 1.0,
+        "filtered": 5
+      },
+      "full_system": {
+        "chunks_used": 3,
+        "hallucinations": 3,
+        "credibility": 0.667,
+        "claims_checked": 9
+      }
+    }
+  },
+  "study3": {
+    "study": "Context Quality",
+    "results": [
+      {
+        "topic": "AI will replace humans",
+        "total_chunks": 8,
+        "avg_relevance": 0.1,
+        "max_relevance": 0.4,
+        "min_relevance": 0.0,
+        "above_threshold": 0,
+        "quality_rate": "0.0%"
+      },
+      {
+        "topic": "Social media is harmful",
+        "total_chunks": 8,
+        "avg_relevance": 0.862,
+        "max_relevance": 0.9,
+        "min_relevance": 0.8,
+        "above_threshold": 8,
+        "quality_rate": "100.0%"
+      },
+      {
+        "topic": "Remote work is better",
+        "total_chunks": 8,
+        "avg_relevance": 0.713,
+        "max_relevance": 0.9,
+        "min_relevance": 0.4,
+        "above_threshold": 5,
+        "quality_rate": "62.5%"
+      },
+      {
+        "topic": "Cryptocurrency is the future",
+        "total_chunks": 8,
+        "avg_relevance": 0.812,
+        "max_relevance": 0.9,
+        "min_relevance": 0.7,
+        "above_threshold": 8,
+        "quality_rate": "100.0%"
+      },
+      {
+        "topic": "Climate change is exaggerated",
+        "total_chunks": 8,
+        "avg_relevance": 0.8,
+        "max_relevance": 0.8,
+        "min_relevance": 0.8,
+        "above_threshold": 8,
+        "quality_rate": "100.0%"
+      }
+    ],
+    "summary": {
+      "avg_quality_rate": "72.5%",
+      "avg_relevance_score": 0.657
+    }
+  },
+  "study4": {
+    "study": "Speed Benchmark",
+    "timings": {
+      "rag_retrieval": 8.55,
+      "auditor": 19.43,
+      "fact_checker": 6.21,
+      "full_pipeline": 47.18
+    },
+    "summary": {
+      "rag_retrieval_seconds": 8.55,
+      "auditor_seconds": 19.43,
+      "fact_checker_seconds": 6.21,
+      "full_pipeline_seconds": 47.18,
+      "agent_overhead_pct": "81.9%"
+    }
+  }
+}
